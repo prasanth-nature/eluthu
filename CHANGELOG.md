@@ -12,6 +12,15 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   The previous workflow called the installed-system diagnostic and ignored its
   failure, so it did not actually test the repository template.
 
+## [1.6.0] — 2026-12-02
+
+### Fixed
+
+- A vowel now compounds with the consonant before the cursor even when
+  backspaces or other characters came in between: க ட <bs> உ = கு,
+  க <space> <bs> உ = கு. The composer tracks the text it produced instead of
+  only the previous key.
+
 ## [1.5.0] — 2026-11-25
 
 ### Changed

@@ -24,7 +24,7 @@ if HERE not in sys.path:
 
 from tamil_core import Composer  # noqa: E402
 
-VERSION = "1.5.0"
+VERSION = "1.6.0"
 ENGINE_NAME = "eluthu"
 # keep in sync with <name> in component/tamil-custom.xml.in
 BUS_NAME = "org.local.IBus.Eluthu"
@@ -84,7 +84,6 @@ def build_engine_class(IBus):
                 | IBus.ModifierType.MOD1_MASK
                 | IBus.ModifierType.SUPER_MASK
             ):
-                self.composer.reset()
                 self._commit_preedit()
                 return False
 
@@ -95,7 +94,6 @@ def build_engine_class(IBus):
                 return False
 
             if keyval <= 0 or keyval >= 0x110000:
-                self.composer.reset()
                 self._commit_preedit()
                 return False
 
@@ -105,7 +103,7 @@ def build_engine_class(IBus):
 
             step = self.composer.feed(char, caps=caps, shift=shift)
             if step is None:
-                self.composer.reset()
+                # feed() already recorded the character in its tail
                 self._commit_preedit()
                 return False
 

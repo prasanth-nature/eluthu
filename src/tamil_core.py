@@ -136,44 +136,55 @@ class Step(object):
 class Composer(object):
     """Turns single latin key presses into Tamil text.
 
+    The composer keeps the *text it has produced* in ``tail``. That is what
+    decides whether the next vowel compounds: if the character before the
+    cursor is a bare consonant, the vowel attaches to it — no matter how many
+    backspaces or other letters came in between.
+
     ``feed()`` returns a :class:`Step`, or ``None`` when the key is not part
-    of the layout (space, digits, arrows, ...) and should be passed through
-    to the application untouched.
+    of the layout (space, digits, arrows, ...).
     """
 
-    def __init__(self):
-        self.pending = None  # consonant the next vowel sign may attach to
-        self.held = None     # (key, short, long) currently sitting in preedit
-        # what was committed last: (key, short, long, consonant, is_long)
-        self.last = None
-        self.await_long = None  # (key, short, long) re-created by the same vowel
+    TAIL = 40
 
+    def __init__(self):
+        self.tail = ""          # text this engine produced, most recent last
+        self.held = None        # (key, short, long) for the doubling rule
+        self.await_long = None  # (key, short, long) after a long sign is deleted
+        self.last = None        # (key, short, long, consonant, is_long)
+
+    # -- helpers ---------------------------------------------------------
     def reset(self):
-        self.pending = None
+        self.tail = ""
         self.held = None
-        self.last = None
         self.await_long = None
+        self.last = None
+
+    def pending(self):
+        """The bare consonant the next vowel may attach to, or ``None``."""
+        if self.tail and self.tail[-1] in CONSONANTS:
+            return self.tail[-1]
+        return None
+
+    def _push(self, text, replace=0):
+        if replace:
+            self.tail = self.tail[:-replace]
+        self.tail = (self.tail + text)[-self.TAIL:]
 
     def backspace(self):
         """The application deleted one character.
 
-        Deleting a sign always leaves its consonant bare, so *any* vowel typed
-        next compounds with it:  க + அ <bs> + உ -> கு.
-
-        If the deleted sign was long, the same vowel brings the long form
-        back instead:  க + அ + அ <bs> + அ -> கா.
+        The tail follows the document, so whatever is before the cursor now
+        is what the next vowel will compound with.
         """
         last, self.last = self.last, None
         self.held = None
+        self.tail = self.tail[:-1] if self.tail else ""
 
-        if last is None:
-            self.pending = None
+        if last is not None and last[4]:        # a long sign was deleted
+            self.await_long = (last[0], last[1], last[2])
+        else:
             self.await_long = None
-            return
-
-        key, short, long_form, consonant, is_long = last
-        self.pending = consonant
-        self.await_long = (key, short, long_form) if is_long else None
 
     # -- main entry point ---------------------------------------------------
     def feed(self, key, caps=False, shift=False):
@@ -181,84 +192,86 @@ class Composer(object):
             return None
         k = key.lower()
         if not ("a" <= k <= "z"):
+            # not a layout key: it still becomes part of the text
+            self._push(key)
+            self.held = None
+            self.await_long = None
+            self.last = None
             return None
 
-        # --- a long sign was deleted: the same vowel re-creates it
+        # 1. a long sign was deleted: the same vowel re-creates it
         if self.await_long is not None and k == self.await_long[0] and not shift:
             _, short_a, long_a = self.await_long
-            consonant = self.pending
+            consonant = self.pending()
             self.await_long = None
-            self.pending = None
             self.last = (k, short_a, long_a, consonant, True)
-            return Step(discard=False, flush=True, text=long_a, preedit=False)
+            self._push(long_a)
+            return Step(False, True, long_a, False)
 
-        # --- the same short vowel again: promote it to the long form
+        # 2. the same short vowel again -> the long form
         if self.held is not None and k == self.held[0] and not shift:
-            long_form = self.held[2]
-            key_h, short_h = self.held[0], self.held[1]
+            key_h, short_h, long_h = self.held
             consonant = self.last[3] if self.last else None
             self.held = None
-            self.pending = None
             self.await_long = None
-            self.last = (key_h, short_h, long_form, consonant, True)
-            return Step(discard=True, flush=False, text=long_form, preedit=False)
+            self.last = (key_h, short_h, long_h, consonant, True)
+            self._push(long_h, replace=len(short_h))
+            return Step(discard=True, flush=False, text=long_h, preedit=False)
 
-        # --- Shift layer: grantha letters and the lone virama
+        # 3. Shift layer: grantha letters and the lone virama
         if shift and k in SHIFT:
             out = SHIFT[k]
             self.held = None
-            self.last = None
             self.await_long = None
-            self.pending = None if out == VIRAMA else out
-            return Step(discard=False, flush=True, text=out, preedit=False)
+            self.last = None
+            self._push(out)
+            return Step(False, True, out, False)
 
         if k not in BASE:
             return None
 
-        # --- a vowel key
+        # 4. a vowel key
         if k in INDEPENDENT:
             want_long = bool(caps)
+            consonant = self.pending()
+            self.await_long = None
 
-            if self.pending is not None:
-                # attach to the consonant: sign, long sign, or the virama
-                consonant = self.pending
+            if consonant is not None:
                 sign = SIGNS[k][1 if want_long else 0]
-                self.pending = None
-                self.await_long = None
-                self.last = (k, SIGNS[k][0], SIGNS[k][1], consonant, bool(want_long))
+                self.last = (k, SIGNS[k][0], SIGNS[k][1], consonant, want_long)
+                self._push(sign)
                 if want_long:
-                    # க + Caps அ = கா
                     self.held = None
                     return Step(False, True, sign, False)
                 self.held = (k, sign, SIGNS[k][1])
                 return Step(False, True, sign, True)
 
-            self.await_long = None
-            self.last = (k, INDEPENDENT[k][0], INDEPENDENT[k][1], None, bool(want_long))
+            out = INDEPENDENT[k][1 if want_long else 0]
+            self.last = (k, INDEPENDENT[k][0], INDEPENDENT[k][1], None, want_long)
+            self._push(out)
             if want_long:
                 self.held = None
-                return Step(False, True, INDEPENDENT[k][1], False)
+                return Step(False, True, out, False)
+            self.held = (k, out, INDEPENDENT[k][1])
+            return Step(False, True, out, True)
 
-            self.held = (k, INDEPENDENT[k][0], INDEPENDENT[k][1])
-            return Step(False, True, INDEPENDENT[k][0], True)
-
-        # --- a consonant (or aytham, which nothing can attach to)
+        # 5. a consonant (or aytham)
         out = BASE[k]
         self.held = None
-        self.last = None
         self.await_long = None
-        self.pending = None if out == AYTHAM else out
+        self.last = None
+        self._push(out)
         return Step(False, True, out, False)
 
 
 def type_text(keys, caps=False):
     """Helper used by the tests / chart builder.
 
-    ``keys`` is a latin string; ``^`` toggles Caps Lock inside the string and
-    ``~`` toggles Shift.  Everything else is fed to the composer.
+    ``keys`` is a latin string; ``^`` toggles Caps Lock, ``~`` toggles Shift,
+    ``\b`` is BackSpace. Everything else is fed to the composer.
     """
     composer = Composer()
-    out = []
+    buf = ""
     cap_state = caps
     shift_state = False
     for ch in keys:
@@ -270,16 +283,14 @@ def type_text(keys, caps=False):
             continue
         if ch == "\b":
             composer.backspace()
-            if out:
-                out.pop()
+            buf = buf[:-1]
             continue
         step = composer.feed(ch, caps=cap_state, shift=shift_state)
         if step is None:
-            composer.reset()
-            out.append(ch)
+            buf += ch
         else:
-            if step.discard and out:
-                out.pop()          # the held vowel is replaced, not kept
-            out.append(step.text)
+            if step.discard:
+                buf = buf[:-1]
+            buf += step.text
         shift_state = False
-    return "".join(out)
+    return buf

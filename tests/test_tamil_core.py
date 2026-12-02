@@ -9,9 +9,11 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from tamil_core import Composer, type_text  # noqa: E402
 
 FAILS = []
+COUNT = [0]
 
 
 def check(label, got, want):
+    COUNT[0] += 1
     if got != want:
         FAILS.append("%-28s got %r  want %r" % (label, got, want))
 
@@ -125,11 +127,24 @@ BACKSPACE_CASES = [
 for keys, want in BACKSPACE_CASES:
     check("backspace %s" % keys, type_text(keys), want)
 
+# ------------------------------------------- compound after any backspace
+TAIL_CASES = [
+    ("dc", "டு"),            # plain
+    ("ad\bc", "கு"),         # one letter deleted
+    ("ad\b\bc", "உ"),       # consonant gone: nothing to attach to
+    ("a \bc", "கு"),         # space typed then deleted
+    ("ad\bd", "கட"),        # another consonant, then a vowel
+    ("az\bc", "கு"),         # short sign deleted
+    ("azz\bc", "கு"),        # long sign deleted, different vowel
+    ("azb", "க்ஒ"),          # after a virama the vowel stands alone
+]
+for keys, want in TAIL_CASES:
+    check("tail %s" % keys, type_text(keys), want)
+
 # ------------------------------------------------------------------ report
 if FAILS:
     print("\n".join(FAILS))
     print("\n%d test(s) FAILED" % len(FAILS))
     sys.exit(1)
 
-total = len(BASE_CASES) + len(SHIFT_CASES) + len(TABLE) * 7 + len(LONG_CASES) + 13
-print("all %d checks passed" % total)
+print("all %d checks passed" % COUNT[0])

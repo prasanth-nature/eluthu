@@ -189,6 +189,7 @@ from bottom left to top
 | 10 | The virama doubles too, giving the long ஆ | `a` `z` `z` → கா |
 | 11 | **Backspace** on a short sign frees the consonant | `a` `z` `⌫` `z` → க் · `s` `x` `⌫` `c` → சு |
 | 12 | **Backspace** on a long sign keeps the long form available | `a` `z` `z` `⌫` `z` → கா · `s` `x` `x` `⌫` `x` → சீ |
+| 13 | A vowel compounds with whatever consonant is before the cursor, even after several backspaces | `a` `d` `⌫` `c` → கு |
 
 > `^` in this README means "Caps Lock is on" — it is not a key you press.
 

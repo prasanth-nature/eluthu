@@ -133,6 +133,8 @@ check("az<bs>z", run("az\bz"), "க்")
 check("sx<bs>c", run("sx\bc"), "சு")
 check("az<bs>", run("az\b"), "க")
 check("azz<bs>z", run("azz\bz"), "கா")
+check("ad<bs>c", run("ad\bc"), "கு")
+check("a <bs> c", run("a \bc"), "கு")
 check("digits", run("1a"), "1க")
 
 # delete must actually be used for the doubling
