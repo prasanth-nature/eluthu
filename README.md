@@ -1,412 +1,138 @@
-# Tamil Keyboard Eluthu · தமிழ் விசைப்பலகை
+# எழுத்து · Eluthu
 
-**A Tamil keyboard layout for Linux whose key positions follow the Tamil orthographical order instead of a Latin transliteration. Delivered as an IBus input method for AlmaLinux, RHEL, Fedora and Debian.**
+**தமிழ் எழுத்து வரிசைப்படி அமைக்கப்பட்ட Linux விசைப்பலகை.**
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-AlmaLinux%20%7C%20RHEL%20%7C%20Fedora%20%7C%20Debian-informational)](https://almalinux.org)
-[![Input method](https://img.shields.io/badge/input%20method-IBus-green)](https://github.com/ibus/ibus)
-[![Tests](https://github.com/prasanth-nature/tamil-keyboard/actions/workflows/tests.yml/badge.svg)](https://github.com/prasanth-nature/tamil-keyboard/actions/workflows/tests.yml)
-
-![Tamil keyboard layout reference](Tamil_Keyboard_Layout_Reference.png)
-
-## colored
-
-![Tamil keyboard layout color reference](Tamil_Keyboard_Layout_Color_Reference.png)
-
+| | |
+| --- | --- |
+| மொழி | தமிழ் (ta) |
+| வகை | IBus எழுத்து முறை (input method) |
+| இயங்கும் | AlmaLinux · RHEL · Fedora · Debian · GNOME |
+| உரிமம் | MIT |
 
 ---
 
-## Table of contents
+## 1 · உயிர்
 
-| § | Section |
-| --- | --- |
-| 1 | [Overview](#1--overview) |
-| 2 | [Design](#2--design) |
-| 3 | [Key map](#3--key-map) |
-| 4 | [How typing works](#4--how-typing-works) |
-| 5 | [மெய் + உயிர் table](#5--மெய்--உயிர்-table) |
-| 6 | [Caps Lock and Shift](#6--caps-lock-and-shift) |
-| 7 | [Install](#7--install) |
-| 8 | [Switching layouts](#8--switching-layouts) |
-| 9 | [Troubleshooting](#9--troubleshooting) |
-| 10 | [Why an IBus engine and not an XKB layout](#10--why-an-ibus-engine-and-not-an-xkb-layout) |
-| 11 | [Development](#11--development) |
-| 12 | [Repository layout](#12--repository-layout) |
-| 13 | [Further reading](#13--further-reading) |
-| 14 | [License](#14--license) |
+**அ இ உ எ ஒ** — கீழ் வரிசையில், வரிசைப்படி இடமிருந்து வலம்.
+**ஐ ஔ** — அடுத்த இரண்டு விசைகள்.
 
----
-
-## 1 · Overview
-
-| Item | Value |
-| --- | --- |
-| Engine id | `tamil-custom` |
-| Name in settings | **Tamil (custom)** — language `ta` |
-| Type | IBus input method |
-| Designed for | AlmaLinux 8 / 9 / 10, RHEL 8+, Fedora, Debian; GNOME on Wayland or X11 |
-| Packages needed | `ibus`, `ibus-libs`, `python3-gobject` |
-| Root needed | once — one file in `/usr/share/ibus/component/` |
-| Does not work in | plain TTY / console (IBus needs a graphical session) |
-| Visual reference | [`layout-chart.html`](layout-chart.html) |
-
-### Formal description
-
-> A Tamil keyboard layout in which key positions are derived from the Tamil orthographical order rather than from a phonetic mapping of the Latin alphabet. The 26 letter keys carry the 5 குறில் vowels, the 2 diphthongs, the 18 மெய் consonants and ஆய்தம், arranged left to right by alphabet and by இனம் (வல், இடை, மெல்). உயிர்மெய் letters are produced by composing a consonant with the following vowel key, and Caps Lock selects the நெடில் form.
-
-| Property | Detail |
-| --- | --- |
-| Basis | Tamil alphabet and grammar |
-| Entry | direct Tamil letters — no transliteration step |
-| Direction | all left to right |
-| Key count | 26 = 5 குறில் + 2 diphthongs + 18 மெய் + 1 ஆய்தம் |
-| Composition | உயிர் + மெய் combine into one letter |
-
----
-
-## 2 · Design
-
-from bottom left to top
-
-- prime short vowel 5 + diphthong 2 +prime consonant 18 +1 aytam ஃ
-- long vowels are related by 2 of its short.
-
-### 2.1 உயிர் (vowels)
-
-| Key | Letter | Class |
-| --- | --- | --- |
-| `z` | அ | குறில் (short) |
-| `x` | இ | குறில் |
-| `c` | உ | குறில் |
-| `v` | எ | குறில் |
-| `b` | ஒ | குறில் |
-| `n` | ஐ | diphthong |
-| `m` | ஔ | diphthong |
-
-| Rule | Detail |
-| --- | --- |
-| Row | bottom row |
-| Order | alphabet order, left to right: அ இ உ எ ஒ, then ஐ ஔ |
-| குறில் | the prime short letter |
-| நெடில் (long) | Caps Lock + the same key |
-| ஐ ஔ | the last two keys of the row, `n` and `m` |
-
-### 2.2 மெய் (consonants)
-
-| இனம் | Count | Letters | Keys | Position |
+| உயிர் | விசை | | உயிர் | விசை |
 | --- | --- | --- | --- | --- |
-| வல்லினம் (hard) | 6 | க ச ட த ப ற | `a s d f g h` | home row, left to right |
-| இடையினம் (middle) | 3 | ய ர ல | `j k l` | home row, with வல் |
-| இடையினம் (middle) | 3 | வ ழ ள | `q w e` | top row, with மெல் |
-| மெல்லினம் (soft) | 6 | ங ஞ ண ந ம ன | `r t y u i o` | top row |
-| ஆய்தம் | 1 | ஃ | `p` | top row, last key |
+| அ | `z` | | ஆ | `z` `z` அல்லது Caps+`z` |
+| இ | `x` | | ஈ | `x` `x` அல்லது Caps+`x` |
+| உ | `c` | | ஊ | `c` `c` அல்லது Caps+`c` |
+| எ | `v` | | ஏ | `v` `v` அல்லது Caps+`v` |
+| ஒ | `b` | | ஓ | `b` `b` அல்லது Caps+`b` |
+| ஐ | `n` | | ஔ | `m` |
 
-| Rule | Detail |
-| --- | --- |
-| வல் | six hard consonants along the middle row |
-| இடை | placed between வல் and மெல் by sound: three with வல், three with மெல் |
-| மெல் | six soft consonants across the top row |
-| ஆய்தம் | one key, the last key of the top row |
-| Order | by sound, from the left |
-
-### 2.3 உயிர்மெய் (consonant + vowel)
-
-| Rule | Detail |
-| --- | --- |
-| Grammar | உயிர் + மெய் combine into a single letter |
-| Typing | consonant key first, vowel key second |
-| Long form | Caps Lock on, then the same vowel key |
-| Orthographic case | க + அ = க் — the pulli is orthographic, not grammatical |
-| Result | one letter; the vowel is never left standing |
-
-### 2.4 Why this ordering
-
-| | Conventional key maps | This layout |
-| --- | --- | --- |
-| Key order | arbitrary, or mapped to Latin sounds | Tamil alphabet order |
-| Learning | memorise a lookup table | recite the alphabet |
-| Finding a letter | search the chart | count along the row |
-| Grouping | none | வல் / இடை / மெல் kept together |
-| Entry | transliteration | direct Tamil |
-
-- The previous problem: key-map order was hard to find and hard to memorise.
-- Now anyone who can read the Tamil alphabet can type: follow the letter system, not a table.
+- நெடில் (ஆ ஈ ஊ ஏ ஓ) — அதே குறில் விசையை இருமுறை அழுத்தினால் வரும்.
+- Caps Lock தனியாகவும் அதே முடிவைத் தரும்.
 
 ---
 
-## 3 · Key map
+## 2 · மெய்
 
-| Row | Physical keys | Tamil |
-| --- | --- | --- |
-| Top | `q w e r t y u i o p` | வ ழ ள ங ஞ ண ந ம ன ஃ |
-| Home | `a s d f g h j k l` | க ச ட த ப ற ய ர ல |
-| Bottom | `z x c v b n m` | அ இ உ எ ஒ ஐ ஔ |
+**க முதல் ன வரை** — பதினெட்டு மெய்.
 
-| Key | Base | Shift | Caps Lock |
+| இனம் | எண்ணிக்கை | எழுத்துகள் | விசைகள் |
 | --- | --- | --- | --- |
-| `q` | வ | — | — |
-| `w` | ழ | — | — |
-| `e` | ள | — | — |
-| `r` | ங | — | — |
-| `t` | ஞ | — | — |
-| `y` | ண | — | — |
-| `u` | ந | — | — |
-| `i` | ம | — | — |
-| `o` | ன | — | — |
-| `p` | ஃ | — | — |
-| `a` | க | க்ஷ | — |
-| `s` | ச | ஸ | — |
-| `d` | ட | ஷ | — |
-| `f` | த | ஜ | — |
-| `g` | ப | ஹ | — |
-| `h` | ற | — | — |
-| `j` | ய | — | — |
-| `k` | ர | — | — |
-| `l` | ல | — | — |
-| `z` | அ | ் (lone pulli) | ஆ |
-| `x` | இ | — | ஈ |
-| `c` | உ | — | ஊ |
-| `v` | எ | — | ஏ |
-| `b` | ஒ | — | ஓ |
-| `n` | ஐ | — | ஐ |
-| `m` | ஔ | — | ஔ |
+| வல்லினம் | 6 | க ச ட த ப ற | `a s d f g h` |
+| இடையினம் | 3 | ய ர ல | `j k l` |
+| இடையினம் | 3 | வ ழ ள | `q w e` |
+| மெல்லினம் | 6 | ங ஞ ண ந ம ன | `r t y u i o` |
+
+- வல் ஆறும் நடு வரிசையில், மெல் ஆறும் மேல் வரிசையில்.
+- இடை ஆறும் இரு பக்கமும் பிரிந்து — மூன்று வல்லினத்துடன், மூன்று மெல்லினத்துடன்.
 
 ---
 
-## 4 · How typing works
+## 3 · உயிர்மெய்
 
-| # | Rule | Example |
-| --- | --- | --- |
-| 1 | A consonant key types the bare letter | `a` → க |
-| 2 | The **next** vowel key becomes that consonant's sign | `a` `x` → கி |
-| 3 | `அ` after a consonant gives the pulli (virama) | `a` `z` → க் |
-| 4 | **Caps Lock** makes the vowel long (நெடில்) | `^z` → ஆ · `q` `^z` → வா |
-| 5 | **Shift** gives the grantha letters | `⇧s` → ஸ · `⇧a` → க்ஷ |
-| 6 | `க்ஷ` behaves like a consonant | `⇧a` `x` → க்ஷி |
-| 7 | Caps Lock never changes consonants | `^a` → க |
-| 8 | Space, digits, punctuation, arrows and Ctrl/Alt clear the pending consonant and pass through | `a` `space` `z` → க அ |
-| 9 | The **same short vowel twice** gives the long vowel | `z` `z` → ஆ · `a` `x` `x` → கீ · `e` `b` `b` → ளோ |
-| 10 | The virama doubles too, giving the long ஆ | `a` `z` `z` → கா |
-| 11 | **Backspace** on a short sign frees the consonant | `a` `z` `⌫` `z` → க் · `s` `x` `⌫` `c` → சு |
-| 12 | **Backspace** on a long sign keeps the long form available | `a` `z` `z` `⌫` `z` → கா · `s` `x` `x` `⌫` `x` → சீ |
-| 13 | A vowel compounds with whatever consonant is before the cursor, even after several backspaces | `a` `d` `⌫` `c` → கு |
-| 14 | **Shift + number** gives the Tamil numeral | `Shift+1` → ௧ · `Shift+0` → ௦ |
-| 15 | **AltGr + number** gives the ASCII symbol back | `AltGr+1` → ! · `AltGr+9` → ( |
+**ஃ = அ + க** — உயிர் முதலில், மெய் அடுத்து.
 
-> `^` in this README means "Caps Lock is on" — it is not a key you press.
+| | |
+| --- | --- |
+| உயிர் | அ |
+| மெய் | க |
+| வரும் எழுத்து | **ஃ** |
+| விசை | `p` |
+
+- உயிர்மெய் என்றால் உயிர் + மெய் — இந்த வரிசையில் அமைவது ஃ மட்டுமே.
+- ஃ உடன் வேறு உயிர் சேராது; அதனால் இது ஒரு முழு எழுத்தாகவே நிற்கும்.
+- எடுத்துக்காட்டு: எஃகு · அஃது.
 
 ---
 
-## 5 · மெய் + உயிர் table
+## 4 · மெய்யுயிர்
 
-White = normal key. **Bold** = Caps Lock on.
+**க் [க அ] முதல் னௌ [ன ஔ] வரை** — மெய் முதலில், உயிர் அடுத்து. 18 × 12 = **216**.
 
-| மெய் \ உயிர் | அ | இ | உ | எ | ஒ | ஐ | ஔ | **ஆ** | **ஈ** | **ஊ** | **ஏ** | **ஓ** |
+மெய் விசையை அழுத்தி, அடுத்து உயிர் விசையை அழுத்தினால் மெய்யுயிர் வரும்.
+
+| மெய் | விசை | அ | ஆ | இ | ஈ | உ | ஊ | எ | ஏ | ஐ | ஒ | ஓ | ஔ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **க** | `a` | க் | கா | கி | கீ | கு | கூ | கெ | கே | கை | கொ | கோ | கௌ |
+| **ங** | `r` | ங் | ஙா | ஙி | ஙீ | ஙு | ஙூ | ஙெ | ஙே | ஙை | ஙொ | ஙோ | ஙௌ |
+| **ச** | `s` | ச் | சா | சி | சீ | சு | சூ | செ | சே | சை | சொ | சோ | சௌ |
+| **ஞ** | `t` | ஞ் | ஞா | ஞி | ஞீ | ஞு | ஞூ | ஞெ | ஞே | ஞை | ஞொ | ஞோ | ஞௌ |
+| **ட** | `d` | ட் | டா | டி | டீ | டு | டூ | டெ | டே | டை | டொ | டோ | டௌ |
+| **ண** | `y` | ண் | ணா | ணி | ணீ | ணு | ணூ | ணெ | ணே | ணை | ணொ | ணோ | ணௌ |
+| **த** | `f` | த் | தா | தி | தீ | து | தூ | தெ | தே | தை | தொ | தோ | தௌ |
+| **ந** | `u` | ந் | நா | நி | நீ | நு | நூ | நெ | நே | நை | நொ | நோ | நௌ |
+| **ப** | `g` | ப் | பா | பி | பீ | பு | பூ | பெ | பே | பை | பொ | போ | பௌ |
+| **ம** | `i` | ம் | மா | மி | மீ | மு | மூ | மெ | மே | மை | மொ | மோ | மௌ |
+| **ய** | `j` | ய் | யா | யி | யீ | யு | யூ | யெ | யே | யை | யொ | யோ | யௌ |
+| **ர** | `k` | ர் | ரா | ரி | ரீ | ரு | ரூ | ரெ | ரே | ரை | ரொ | ரோ | ரௌ |
+| **ல** | `l` | ல் | லா | லி | லீ | லு | லூ | லெ | லே | லை | லொ | லோ | லௌ |
+| **வ** | `q` | வ் | வா | வி | வீ | வு | வூ | வெ | வே | வை | வொ | வோ | வௌ |
+| **ழ** | `w` | ழ் | ழா | ழி | ழீ | ழு | ழூ | ழெ | ழே | ழை | ழொ | ழோ | ழௌ |
+| **ள** | `e` | ள் | ளா | ளி | ளீ | ளு | ளூ | ளெ | ளே | ளை | ளொ | ளோ | ளௌ |
+| **ற** | `h` | ற் | றா | றி | றீ | று | றூ | றெ | றே | றை | றொ | றோ | றௌ |
+| **ன** | `o` | ன் | னா | னி | னீ | னு | னூ | னெ | னே | னை | னொ | னோ | னௌ |
+
+| உயிர் விசை | z | Caps+z | x | Caps+x | c | Caps+c | v | Caps+v | n | b | Caps+b | m |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| க `a` | க் | கி | கு | கெ | கொ | கை | கௌ | **கா** | **கீ** | **கூ** | **கே** | **கோ** |
-| ங `r` | ங் | ஙி | ஙு | ஙெ | ஙொ | ஙை | ஙௌ | **ஙா** | **ஙீ** | **ஙூ** | **ஙே** | **ஙோ** |
-| ச `s` | ச் | சி | சு | செ | சொ | சை | சௌ | **சா** | **சீ** | **சூ** | **சே** | **சோ** |
-| ஞ `t` | ஞ் | ஞி | ஞு | ஞெ | ஞொ | ஞை | ஞௌ | **ஞா** | **ஞீ** | **ஞூ** | **ஞே** | **ஞோ** |
-| ட `d` | ட் | டி | டு | டெ | டொ | டை | டௌ | **டா** | **டீ** | **டூ** | **டே** | **டோ** |
-| ண `y` | ண் | ணி | ணு | ணெ | ணொ | ணை | ணௌ | **ணா** | **ணீ** | **ணூ** | **ணே** | **ணோ** |
-| த `f` | த் | தி | து | தெ | தொ | தை | தௌ | **தா** | **தீ** | **தூ** | **தே** | **தோ** |
-| ந `u` | ந் | நி | நு | நெ | நொ | நை | நௌ | **நா** | **நீ** | **நூ** | **நே** | **நோ** |
-| ப `g` | ப் | பி | பு | பெ | பொ | பை | பௌ | **பா** | **பீ** | **பூ** | **பே** | **போ** |
-| ம `i` | ம் | மி | மு | மெ | மொ | மை | மௌ | **மா** | **மீ** | **மூ** | **மே** | **மோ** |
-| ய `j` | ய் | யி | யு | யெ | யொ | யை | யௌ | **யா** | **யீ** | **யூ** | **யே** | **யோ** |
-| ர `k` | ர் | ரி | ரு | ரெ | ரொ | ரை | ரௌ | **ரா** | **ரீ** | **ரூ** | **ரே** | **ரோ** |
-| ல `l` | ல் | லி | லு | லெ | லொ | லை | லௌ | **லா** | **லீ** | **லூ** | **லே** | **லோ** |
-| வ `q` | வ் | வி | வு | வெ | வொ | வை | வௌ | **வா** | **வீ** | **வூ** | **வே** | **வோ** |
-| ழ `w` | ழ் | ழி | ழு | ழெ | ழொ | ழை | ழௌ | **ழா** | **ழீ** | **ழூ** | **ழே** | **ழோ** |
-| ள `e` | ள் | ளி | ளு | ளெ | ளொ | ளை | ளௌ | **ளா** | **ளீ** | **ளூ** | **ளே** | **ளோ** |
-| ற `h` | ற் | றி | று | றெ | றொ | றை | றௌ | **றா** | **றீ** | **றூ** | **றே** | **றோ** |
-| ன `o` | ன் | னி | னு | னெ | னொ | னை | னௌ | **னா** | **னீ** | **னூ** | **னே** | **னோ** |
-
-Every cell above is asserted in [`tests/test_tamil_core.py`](tests/test_tamil_core.py).
 
 ---
 
-## 6 · Caps Lock and Shift
+## 5 · விதிகள்
 
-| Short | Long (Caps) | Sign after a consonant |
+| # | விதி | எடுத்துக்காட்டு |
 | --- | --- | --- |
-| அ | ஆ | ா → கா |
-| இ | ஈ | ீ → கீ |
-| உ | ஊ | ூ → கூ |
-| எ | ஏ | ே → கே |
-| ஒ | ஓ | ோ → கோ |
-| ஐ | ஐ | ை → கை |
-| ஔ | ஔ | ௌ → கௌ |
-
-| Shift + | Gives |
-| --- | --- |
-| `a` | க்ஷ |
-| `s` | ஸ |
-| `d` | ஷ |
-| `f` | ஜ |
-| `g` | ஹ |
-| `z` | ் (stand-alone pulli) |
-
-- ஷ ஸ ஜ ஹ க்ஷ have no letter of their own in the 26-key map, so they sit on the Shift layer of the phonetically closest keys.
-- Move them by editing `SHIFT` in [`src/tamil_core.py`](src/tamil_core.py).
+| 1 | மெய்யை அடுத்து வரும் உயிர் அதனுடன் இணையும் | `a` `x` → கி |
+| 2 | மெய்யை அடுத்து அ → புள்ளி | `a` `z` → க் |
+| 3 | அதே குறில் இருமுறை → நெடில் | `z` `z` → ஆ · `a` `x` `x` → கீ |
+| 4 | Caps Lock → நெடில் | Caps+`z` → ஆ · `a` Caps+`x` → கீ |
+| 5 | Shift → கிரந்த எழுத்துகள் | Shift+`s` → ஸ · Shift+`a` → க்ஷ |
+| 6 | Backspace — குறில் குறி நீங்கினால் மெய் மீண்டும் திறக்கும் | `a` `z` `⌫` `c` → கு |
+| 7 | Backspace — நெடில் குறி நீங்கினால் நெடில் தயாராக இருக்கும் | `a` `z` `z` `⌫` `z` → கா |
+| 8 | Shift + எண் → தமிழ் எண் | Shift+`1` → ௧ · Shift+`0` → ௦ |
+| 9 | AltGr + எண் → ஆங்கிலக் குறி | AltGr+`1` → ! |
+| 10 | இடைவெளி, குறிகள், Ctrl/Alt — அப்படியே செல்லும் | `a` `space` → க |
 
 ---
 
-## 7 · Install
-
-### Requirements
+## 6 · நிறுவல்
 
 ```bash
-sudo dnf install -y ibus ibus-libs python3-gobject
+cd /tmp && rm -rf eluthu-src && mkdir eluthu-src
+curl -sL https://github.com/prasanth-nature/eluthu/archive/refs/heads/main.tar.gz \
+  | tar xz -C eluthu-src --strip-components=1
+cd eluthu-src && bash inst* --add-source
+rm -rf ~/.cache/ibus/bus/registry && ibus write-cache && ibus restart
 ```
 
-Already present on a GNOME Workstation install.
+பிறகு: Settings → Keyboard → Input Sources → **Tamil (Eluthu)**
 
-### Steps
-
-| # | Command / action |
+| விசை | செயல் |
 | --- | --- |
-| 1 | `git clone https://github.com/prasanth-nature/tamil-keyboard.git` |
-| 2 | `cd tamil-keyboard` |
-| 3 | `./install.sh --add-source` — asks for your password once |
-| 4 | Settings → Keyboard → Input Sources → add **eluthu** |
-| 5 | Type `az sx sz` → க சி ச் |
-
-**If step 3 reports `Permission denied`:** the installer has lost its executable bit in your checkout.
-
-```bash
-chmod +x install.sh
-./install.sh --add-source
-```
-
-Or run it through Bash without changing the file permission:
-
-```bash
-bash install.sh --add-source
-```
-
-### Installer flags
-
-| Flag | Effect |
-| --- | --- |
-| `--add-source` | also adds the layout to GNOME input sources |
-| `--no-sudo` | everything under `$HOME` + `IBUS_COMPONENT_PATH` override; requires a re-login |
-| `--system` | engine in `/usr/local/share`, for every user on the machine |
-
-### What gets installed
-
-| Path | Contents |
-| --- | --- |
-| `/usr/share/ibus/component/tamil-custom.xml` | registers the engine — the only directory IBus scans |
-| `~/.local/share/tamil-keyboard/ibus-engine-tamil-custom` | the engine |
-| `~/.local/share/tamil-keyboard/tamil_core.py` | the layout rules |
-| `~/.local/share/tamil-keyboard/doctor.sh` | diagnostics |
-| `~/.config/environment.d/ibus-tamil-custom.conf` | only in `--no-sudo` mode |
-| `~/.cache/tamil-custom/engine.log` | runtime log |
+| Super + Space | மொழி மாற்றம் |
+| `ibus engine eluthu` | நேரடியாக இயக்க |
 
 ---
 
-## 8 · Switching layouts
+## 7 · சான்று
 
-| Action | How |
-| --- | --- |
-| Toggle | <kbd>Super</kbd> + <kbd>Space</kbd> |
-| Jump directly | `ibus engine tamil-custom` |
-| Confirm active | panel indicator shows **த** |
-
----
-
-## 9 · Troubleshooting
-
-Run this first — it checks everything that can break:
-
-```bash
-./doctor.sh
-```
-
-| Symptom | Cause | Fix |
-| --- | --- | --- |
-| `./install.sh: Permission denied` | installer is not executable in the checkout | `chmod +x install.sh && ./install.sh --add-source`, or `bash install.sh --add-source` |
-| `ibus list-engine` does not show `tamil-custom` | component is in `~/.local/share/ibus/component`, which IBus never scans | `sudo install -m 644 ~/.local/share/ibus/component/tamil-custom.xml /usr/share/ibus/component/` then `rm -rf ~/.cache/ibus/bus/registry && ibus write-cache && ibus restart` |
-| Listed but typing does nothing | stale input-source entry | remove the source, `ibus restart`, add it again |
-| Entry reads `tamil-custom`, not **Tamil (custom)** | component and engine disagree on the D-Bus name | reinstall v1.1 or newer |
-| Nothing types at all | engine never started | `~/.local/share/tamil-keyboard/ibus-engine-tamil-custom --ibus` — it prints the reason |
-| Types Latin letters | engine not selected | `ibus engine tamil-custom` |
-| Terminal apps ignore the layout | missing IM env vars | `GTK_IM_MODULE=ibus`, `QT_IM_MODULE=ibus`, `XMODIFIERS=@im=ibus` |
-| Caps Lock does nothing | Caps Lock remapped to Ctrl | Settings → Keyboard → View and Customise Shortcuts |
-| Console / TTY | IBus needs a graphical session | not supported |
-
-Engine log: `~/.cache/tamil-custom/engine.log`.
-
----
-
-## 10 · Why an IBus engine and not an XKB layout
-
-| Option | Verdict |
-| --- | --- |
-| XKB symbols file | cannot do it — a keypress must be remembered and combined with the next one (ச + இ → சி); XKB has no state machine |
-| Compose file + dead keys | one dead key per consonant would need 18 custom keysyms, and Caps Lock as a long-vowel modifier still would not work |
-| IBus engine (this project) | full state machine, Caps Lock aware, ~150 lines of layout data plus a thin engine |
-
----
-
-## 11 · Development
-
-| Task | Command |
-| --- | --- |
-| Run the layout test suite (183 checks) | `python3 tests/test_tamil_core.py` |
-| Engine self-test (no IBus needed) | `python3 src/ibus-engine-tamil-custom --selftest` |
-| Validate component metadata | `python3 tests/test_component.py` |
-| Check shell script syntax | `bash -n install.sh && bash -n uninstall.sh && bash -n doctor.sh` |
-| Regenerate the visual chart | `python3 tools/build_chart.py` |
-| Diagnose a live install | `./doctor.sh` |
-
-### Editing the layout
-
-| File | Dictionary | Controls |
-| --- | --- | --- |
-| `src/tamil_core.py` | `BASE` | qwerty key → Tamil letter |
-| `src/tamil_core.py` | `SHIFT` | Shift layer |
-| `src/tamil_core.py` | `INDEPENDENT` | short / long vowels |
-| `src/tamil_core.py` | `SIGNS` | vowel signs (matras) |
-
-- After editing: `./install.sh && ibus restart`.
-- `layout-chart.html` is generated from the same code, so it cannot drift.
-- CI runs the layout, engine and component checks, checks shell syntax, and fails if the committed chart is out of date.
-
----
-
-## 12 · Repository layout
-
-| Path | Purpose |
-| --- | --- |
-| `install.sh` | installer |
-| `uninstall.sh` | remover |
-| `doctor.sh` | diagnosis for "listed but does not type" |
-| `component/tamil-custom.xml.in` | IBus component template |
-| `src/tamil_core.py` | all layout rules, no IBus dependency |
-| `src/ibus-engine-tamil-custom` | the IBus engine |
-| `tests/test_tamil_core.py` | 183 layout checks, including the full மெய்+உயிர் table |
-| `tests/test_component.py` | validates component XML identifiers and version against the engine |
-| `tools/build_chart.py` | generates `layout-chart.html` |
-| `layout-chart.html` | visual key map |
-| `Tamil Keyboard Layout Reference.png` | keyboard reference image |
-| `.github/workflows/tests.yml` | CI |
-
----
-
-## 13 · Further reading
-
-| Topic | Source |
-| --- | --- |
-| Tamil script | [Wikipedia — Tamil script](https://en.wikipedia.org/wiki/Tamil_script) |
-| உயிர், மெய், உயிர்மெய் | Tamil grammar, எழுத்தியல் |
-| IBus | [github.com/ibus/ibus](https://github.com/ibus/ibus) |
-
----
-
-## 14 · License
-
-MIT — see [LICENSE](LICENSE).
-
-Changelog: [CHANGELOG.md](CHANGELOG.md).
+- 216 மெய்யுயிர்யும் சோதிக்கப்படுகின்றன — `tests/test_tamil_core.py`
+- விசை நடத்தை — `tests/test_engine.py`
+- இலக்கண அடிப்படை — [ORTHOGRAPHY.md](ORTHOGRAPHY.md)
