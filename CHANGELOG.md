@@ -12,6 +12,13 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   The previous workflow called the installed-system diagnostic and ignored its
   failure, so it did not actually test the repository template.
 
+## [1.7.0] — 2026-12-07
+
+### Added
+
+- Tamil numerals on the number row: Shift + 1..0 gives ௧ ௨ ௩ ௪ ௫ ௬ ௭ ௮ ௯ ௦.
+- AltGr + 1..0 gives back the ASCII symbols Shift used to produce (! @ # $ % ^ & * ( )).
+
 ## [1.6.0] — 2026-12-02
 
 ### Fixed

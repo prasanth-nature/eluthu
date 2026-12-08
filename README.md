@@ -190,6 +190,8 @@ from bottom left to top
 | 11 | **Backspace** on a short sign frees the consonant | `a` `z` `⌫` `z` → க் · `s` `x` `⌫` `c` → சு |
 | 12 | **Backspace** on a long sign keeps the long form available | `a` `z` `z` `⌫` `z` → கா · `s` `x` `x` `⌫` `x` → சீ |
 | 13 | A vowel compounds with whatever consonant is before the cursor, even after several backspaces | `a` `d` `⌫` `c` → கு |
+| 14 | **Shift + number** gives the Tamil numeral | `Shift+1` → ௧ · `Shift+0` → ௦ |
+| 15 | **AltGr + number** gives the ASCII symbol back | `AltGr+1` → ! · `AltGr+9` → ( |
 
 > `^` in this README means "Caps Lock is on" — it is not a key you press.
 

@@ -32,6 +32,22 @@ TAMIL_O_LONG = "\u0BCB"    # ோ
 
 AYTHAM = "\u0B83"          # ஃ
 
+# ------------------------------------------------------------ Tamil numerals
+# U+0BE6 .. U+0BEF
+NUMERALS = {
+    "0": "\u0BE6", "1": "\u0BE7", "2": "\u0BE8", "3": "\u0BE9", "4": "\u0BEA",
+    "5": "\u0BEB", "6": "\u0BEC", "7": "\u0BED", "8": "\u0BEE", "9": "\u0BEF",
+}
+
+# the ASCII symbols a US keyboard puts on Shift+digit
+SYMBOLS = {
+    "1": "!", "2": "@", "3": "#", "4": "$", "5": "%",
+    "6": "^", "7": "&", "8": "*", "9": "(", "0": ")",
+}
+
+# Shift+digit arrives as the symbol, so map that straight to the numeral
+SHIFTED_DIGIT = dict((sym, NUMERALS[digit]) for digit, sym in SYMBOLS.items())
+
 # --------------------------------------------------------------- base layer
 # qwerty -> Tamil (the mapping the layout was designed around)
 BASE = {
@@ -165,6 +181,13 @@ class Composer(object):
         if self.tail and self.tail[-1] in CONSONANTS:
             return self.tail[-1]
         return None
+
+    def note(self, text):
+        """Record text the engine emitted outside the normal key map."""
+        self._push(text)
+        self.held = None
+        self.await_long = None
+        self.last = None
 
     def _push(self, text, replace=0):
         if replace:

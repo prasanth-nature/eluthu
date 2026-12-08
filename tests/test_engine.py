@@ -33,6 +33,7 @@ class ModifierType(object):
     SUPER_MASK = 1 << 26
     SHIFT_MASK = 1 << 0
     LOCK_MASK = 1 << 1
+    MOD5_MASK = 1 << 7
 
 
 class FakeEngineSimple(object):
@@ -136,6 +137,17 @@ check("azz<bs>z", run("azz\bz"), "கா")
 check("ad<bs>c", run("ad\bc"), "கு")
 check("a <bs> c", run("a \bc"), "கு")
 check("digits", run("1a"), "1க")
+
+# Tamil numerals on Shift+digit
+check("shift+1..0", run("!@#$%^&*()"), "௧௨௩௪௫௬௭௮௯௦")
+check("plain digits", run("1230"), "1230")
+
+# AltGr+digit gives the ASCII symbol back
+module = load_engine()
+cls = module.build_engine_class(fake_ibus)
+engine = cls(bus=None, object_path="/fake")
+engine.do_process_key_event(ord("1"), 0, ModifierType.MOD5_MASK)
+check("altgr+1", "".join(op[1] for op in engine.ops if op[0] == "commit"), "!")
 
 # delete must actually be used for the doubling
 module = load_engine()

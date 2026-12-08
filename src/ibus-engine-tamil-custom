@@ -22,9 +22,9 @@ HERE = os.path.dirname(os.path.realpath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-from tamil_core import Composer  # noqa: E402
+from tamil_core import Composer, NUMERALS, SHIFTED_DIGIT, SYMBOLS  # noqa: E402
 
-VERSION = "1.6.0"
+VERSION = "1.7.0"
 ENGINE_NAME = "eluthu"
 # keep in sync with <name> in component/tamil-custom.xml.in
 BUS_NAME = "org.local.IBus.Eluthu"
@@ -98,6 +98,21 @@ def build_engine_class(IBus):
                 return False
 
             char = chr(keyval)
+
+            # ---- Tamil numerals on the number row
+            # Shift + 1..0  -> ௧ ௨ ௩ ௪ ௫ ௬ ௭ ௮ ௯ ௦
+            # AltGr + 1..0  -> the ASCII symbol that Shift used to give
+            if char in SHIFTED_DIGIT:
+                text = SHIFTED_DIGIT[char]
+                self.composer.note(text)
+                self.commit_text(IBus.Text.new_from_string(text))
+                return True
+            if char in NUMERALS and state & IBus.ModifierType.MOD5_MASK:
+                text = SYMBOLS[char]
+                self.composer.note(text)
+                self.commit_text(IBus.Text.new_from_string(text))
+                return True
+
             caps = bool(state & IBus.ModifierType.LOCK_MASK)
             shift = bool(state & IBus.ModifierType.SHIFT_MASK)
 
