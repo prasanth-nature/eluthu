@@ -24,7 +24,7 @@ if HERE not in sys.path:
 
 from tamil_core import Composer, NUMERALS, SHIFTED_DIGIT, SYMBOLS  # noqa: E402
 
-VERSION = "1.7.0"
+VERSION = "1.8.0"
 ENGINE_NAME = "eluthu"
 # keep in sync with <name> in component/tamil-custom.xml.in
 BUS_NAME = "org.local.IBus.Eluthu"
@@ -100,7 +100,7 @@ def build_engine_class(IBus):
             char = chr(keyval)
 
             # ---- Tamil numerals on the number row
-            # Shift + 1..0  -> ௧ ௨ ௩ ௪ ௫ ௬ ௭ ௮ ௯ ௦
+            # Shift + 1..0  -> • ⇄ △ □ ⬠ ⬡ ⑦ ⑧ ⑨ ∅
             # AltGr + 1..0  -> the ASCII symbol that Shift used to give
             if char in SHIFTED_DIGIT:
                 text = SHIFTED_DIGIT[char]

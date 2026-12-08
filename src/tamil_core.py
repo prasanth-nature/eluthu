@@ -32,11 +32,31 @@ TAMIL_O_LONG = "\u0BCB"    # ோ
 
 AYTHAM = "\u0B83"          # ஃ
 
-# ------------------------------------------------------------ Tamil numerals
-# U+0BE6 .. U+0BEF
+# ------------------------------------------------------------ number row
+# Set A — each symbol is the structure of that many nodes.
 NUMERALS = {
+    "0": "\u2205",  # ∅  empty set / null graph
+    "1": "\u2022",  # •  one vertex
+    "2": "\u21C4",  # ⇄  two nodes joined
+    "3": "\u25B3",  # △  triangle K3
+    "4": "\u25A1",  # □  cycle C4
+    "5": "\u2B20",  # ⬠  cycle C5
+    "6": "\u2B21",  # ⬡  cycle C6
+    "7": "\u2466",  # ⑦  Unicode has no heptagon
+    "8": "\u2467",  # ⑧  no octagon
+    "9": "\u2468",  # ⑨  no nonagon
+}
+
+# Other sets, kept so the row can be changed by one assignment:
+#   NUMERALS = TAMIL_NUMERALS   -> ௦ ௧ ௨ ௩ ௪ ௫ ௬ ௭ ௮ ௯
+#   NUMERALS = CIRCLED_NUMERALS -> ⓪ ① ② ③ ④ ⑤ ⑥ ⑦ ⑧ ⑨
+TAMIL_NUMERALS = {
     "0": "\u0BE6", "1": "\u0BE7", "2": "\u0BE8", "3": "\u0BE9", "4": "\u0BEA",
     "5": "\u0BEB", "6": "\u0BEC", "7": "\u0BED", "8": "\u0BEE", "9": "\u0BEF",
+}
+CIRCLED_NUMERALS = {
+    "0": "\u24EA", "1": "\u2460", "2": "\u2461", "3": "\u2462", "4": "\u2463",
+    "5": "\u2464", "6": "\u2465", "7": "\u2466", "8": "\u2467", "9": "\u2468",
 }
 
 # the ASCII symbols a US keyboard puts on Shift+digit

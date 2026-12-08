@@ -139,7 +139,7 @@ check("a <bs> c", run("a \bc"), "கு")
 check("digits", run("1a"), "1க")
 
 # Tamil numerals on Shift+digit
-check("shift+1..0", run("!@#$%^&*()"), "௧௨௩௪௫௬௭௮௯௦")
+check("shift+1..0", run("!@#$%^&*()"), "•⇄△□⬠⬡⑦⑧⑨∅")
 check("plain digits", run("1230"), "1230")
 
 # AltGr+digit gives the ASCII symbol back

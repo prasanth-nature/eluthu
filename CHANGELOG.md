@@ -12,6 +12,15 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   The previous workflow called the installed-system diagnostic and ignored its
   failure, so it did not actually test the repository template.
 
+## [1.8.0] — 2026-12-08
+
+### Changed
+
+- The number row no longer gives Tamil numerals. Shift + 1..0 now gives
+  graph-shape symbols that match the count: • ⇄ △ □ ⬠ ⬡ ⑦ ⑧ ⑨ ∅.
+- The Tamil numerals and circled digits are kept in the source as
+  TAMIL_NUMERALS / CIRCLED_NUMERALS; one assignment switches the row back.
+
 ## [1.7.0] — 2026-12-07
 
 ### Added
