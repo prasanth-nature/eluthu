@@ -24,7 +24,7 @@ if HERE not in sys.path:
 
 from tamil_core import Composer, NUMERALS, SHIFTED_DIGIT, SYMBOLS  # noqa: E402
 
-VERSION = "1.8.0"
+VERSION = "1.9.0"
 ENGINE_NAME = "eluthu"
 # keep in sync with <name> in component/tamil-custom.xml.in
 BUS_NAME = "org.local.IBus.Eluthu"

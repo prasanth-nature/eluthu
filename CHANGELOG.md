@@ -12,6 +12,12 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   The previous workflow called the installed-system diagnostic and ignored its
   failure, so it did not actually test the repository template.
 
+## [1.9.0] — 2026-12-10
+
+### Changed
+
+- Number row on Shift is now: 1 • 2 ─ 3 ＞ 4 □ 5 ∧ 6 ∨ 7 ¬ 8 ✳ 9 ⊕ 0 ∅.
+
 ## [1.8.0] — 2026-12-08
 
 ### Changed

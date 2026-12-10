@@ -35,16 +35,16 @@ AYTHAM = "\u0B83"          # ஃ
 # ------------------------------------------------------------ number row
 # Set A — each symbol is the structure of that many nodes.
 NUMERALS = {
-    "0": "\u2205",  # ∅  empty set / null graph
-    "1": "\u2022",  # •  one vertex
-    "2": "\u21C4",  # ⇄  two nodes joined
-    "3": "\u25B3",  # △  triangle K3
-    "4": "\u25A1",  # □  cycle C4
-    "5": "\u2B20",  # ⬠  cycle C5
-    "6": "\u2B21",  # ⬡  cycle C6
-    "7": "\u2466",  # ⑦  Unicode has no heptagon
-    "8": "\u2467",  # ⑧  no octagon
-    "9": "\u2468",  # ⑨  no nonagon
+    "0": "\u2205",  # ∅   empty set
+    "1": "\u2022",  # •   one vertex
+    "2": "\u2500",  # ─   one edge, two ends
+    "3": "\uFF1E",  # ＞  one angle, three points
+    "4": "\u25A1",  # □   four corners
+    "5": "\u2227",  # ∧   AND
+    "6": "\u2228",  # ∨   OR
+    "7": "\u00AC",  # ¬   NOT
+    "8": "\u2733",  # ✳   eight-spoked asterisk
+    "9": "\u2295",  # ⊕   XOR
 }
 
 # Other sets, kept so the row can be changed by one assignment:
