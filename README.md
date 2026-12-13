@@ -1,118 +1,157 @@
 # எழுத்து · Eluthu
 
-**தமிழ் எழுத்து வரிசைப்படி அமைக்கப்பட்ட Linux விசைப்பலகை.**
+**A Tamil keyboard laid out by Tamil phonology, not by the Latin alphabet.**
 
 | | |
 | --- | --- |
-| மொழி | தமிழ் (ta) |
-| வகை | IBus எழுத்து முறை (input method) |
-| இயங்கும் | AlmaLinux · RHEL · Fedora · Debian · GNOME |
-| உரிமம் | MIT |
+| Language | Tamil (ta) |
+| Type | IBus input method |
+| Runs on | AlmaLinux · RHEL · Fedora · Debian · GNOME |
+| Licence | MIT |
 
 ---
 
-## 1 · உயிர்
+## 1 · The phoneme inventory
 
-**அ இ உ எ ஒ** — கீழ் வரிசையில், வரிசைப்படி இடமிருந்து வலம்.
-**ஐ ஔ** — அடுத்த இரண்டு விசைகள்.
+Tamil has **31 phonemes**: 12 vowels, 18 consonants, 1 aytham. The layout carries all of them on 26 letter keys.
 
-| உயிர் | விசை | | உயிர் | விசை |
-| --- | --- | --- | --- | --- |
-| அ | `z` | | ஆ | `z` `z` அல்லது Caps+`z` |
-| இ | `x` | | ஈ | `x` `x` அல்லது Caps+`x` |
-| உ | `c` | | ஊ | `c` `c` அல்லது Caps+`c` |
-| எ | `v` | | ஏ | `v` `v` அல்லது Caps+`v` |
-| ஒ | `b` | | ஓ | `b` `b` அல்லது Caps+`b` |
-| ஐ | `n` | | ஔ | `m` |
-
-- நெடில் (ஆ ஈ ஊ ஏ ஓ) — அதே குறில் விசையை இருமுறை அழுத்தினால் வரும்.
-- Caps Lock தனியாகவும் அதே முடிவைத் தரும்.
-
----
-
-## 2 · மெய்
-
-**க முதல் ன வரை** — பதினெட்டு மெய்.
-
-| இனம் | எண்ணிக்கை | எழுத்துகள் | விசைகள் |
-| --- | --- | --- | --- |
-| வல்லினம் | 6 | க ச ட த ப ற | `a s d f g h` |
-| இடையினம் | 3 | ய ர ல | `j k l` |
-| இடையினம் | 3 | வ ழ ள | `q w e` |
-| மெல்லினம் | 6 | ங ஞ ண ந ம ன | `r t y u i o` |
-
-- வல் ஆறும் நடு வரிசையில், மெல் ஆறும் மேல் வரிசையில்.
-- இடை ஆறும் இரு பக்கமும் பிரிந்து — மூன்று வல்லினத்துடன், மூன்று மெல்லினத்துடன்.
-
----
-
-## 3 · உயிர்மெய்
-
-**ஃ = அ + க** — உயிர் முதலில், மெய் அடுத்து.
-
-| | |
-| --- | --- |
-| உயிர் | அ |
-| மெய் | க |
-| வரும் எழுத்து | **ஃ** |
-| விசை | `p` |
-
-- உயிர்மெய் என்றால் உயிர் + மெய் — இந்த வரிசையில் அமைவது ஃ மட்டுமே.
-- ஃ உடன் வேறு உயிர் சேராது; அதனால் இது ஒரு முழு எழுத்தாகவே நிற்கும்.
-- எடுத்துக்காட்டு: எஃகு · அஃது.
-
----
-
-## 4 · மெய்யுயிர்
-
-**க் [க அ] முதல் னௌ [ன ஔ] வரை** — மெய் முதலில், உயிர் அடுத்து. 18 × 12 = **216**.
-
-மெய் விசையை அழுத்தி, அடுத்து உயிர் விசையை அழுத்தினால் மெய்யுயிர் வரும்.
-
-| மெய் | விசை | அ | ஆ | இ | ஈ | உ | ஊ | எ | ஏ | ஐ | ஒ | ஓ | ஔ |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **க** | `a` | க் | கா | கி | கீ | கு | கூ | கெ | கே | கை | கொ | கோ | கௌ |
-| **ங** | `r` | ங் | ஙா | ஙி | ஙீ | ஙு | ஙூ | ஙெ | ஙே | ஙை | ஙொ | ஙோ | ஙௌ |
-| **ச** | `s` | ச் | சா | சி | சீ | சு | சூ | செ | சே | சை | சொ | சோ | சௌ |
-| **ஞ** | `t` | ஞ் | ஞா | ஞி | ஞீ | ஞு | ஞூ | ஞெ | ஞே | ஞை | ஞொ | ஞோ | ஞௌ |
-| **ட** | `d` | ட் | டா | டி | டீ | டு | டூ | டெ | டே | டை | டொ | டோ | டௌ |
-| **ண** | `y` | ண் | ணா | ணி | ணீ | ணு | ணூ | ணெ | ணே | ணை | ணொ | ணோ | ணௌ |
-| **த** | `f` | த் | தா | தி | தீ | து | தூ | தெ | தே | தை | தொ | தோ | தௌ |
-| **ந** | `u` | ந் | நா | நி | நீ | நு | நூ | நெ | நே | நை | நொ | நோ | நௌ |
-| **ப** | `g` | ப் | பா | பி | பீ | பு | பூ | பெ | பே | பை | பொ | போ | பௌ |
-| **ம** | `i` | ம் | மா | மி | மீ | மு | மூ | மெ | மே | மை | மொ | மோ | மௌ |
-| **ய** | `j` | ய் | யா | யி | யீ | யு | யூ | யெ | யே | யை | யொ | யோ | யௌ |
-| **ர** | `k` | ர் | ரா | ரி | ரீ | ரு | ரூ | ரெ | ரே | ரை | ரொ | ரோ | ரௌ |
-| **ல** | `l` | ல் | லா | லி | லீ | லு | லூ | லெ | லே | லை | லொ | லோ | லௌ |
-| **வ** | `q` | வ் | வா | வி | வீ | வு | வூ | வெ | வே | வை | வொ | வோ | வௌ |
-| **ழ** | `w` | ழ் | ழா | ழி | ழீ | ழு | ழூ | ழெ | ழே | ழை | ழொ | ழோ | ழௌ |
-| **ள** | `e` | ள் | ளா | ளி | ளீ | ளு | ளூ | ளெ | ளே | ளை | ளொ | ளோ | ளௌ |
-| **ற** | `h` | ற் | றா | றி | றீ | று | றூ | றெ | றே | றை | றொ | றோ | றௌ |
-| **ன** | `o` | ன் | னா | னி | னீ | னு | னூ | னெ | னே | னை | னொ | னோ | னௌ |
-
-| உயிர் விசை | z | Caps+z | x | Caps+x | c | Caps+c | v | Caps+v | n | b | Caps+b | m |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
----
-
-## 5 · விதிகள்
-
-| # | விதி | எடுத்துக்காட்டு |
+| Class | Count | Members |
 | --- | --- | --- |
-| 1 | மெய்யை அடுத்து வரும் உயிர் அதனுடன் இணையும் | `a` `x` → கி |
-| 2 | மெய்யை அடுத்து அ → புள்ளி | `a` `z` → க் |
-| 3 | அதே குறில் இருமுறை → நெடில் | `z` `z` → ஆ · `a` `x` `x` → கீ |
-| 4 | Caps Lock → நெடில் | Caps+`z` → ஆ · `a` Caps+`x` → கீ |
-| 5 | Shift → கிரந்த எழுத்துகள் | Shift+`s` → ஸ · Shift+`a` → க்ஷ |
-| 6 | Backspace — குறில் குறி நீங்கினால் மெய் மீண்டும் திறக்கும் | `a` `z` `⌫` `c` → கு |
-| 7 | Backspace — நெடில் குறி நீங்கினால் நெடில் தயாராக இருக்கும் | `a` `z` `z` `⌫` `z` → கா |
-| 8 | Shift + எண் → வடிவம் | Shift+`1` → • · Shift+`3` → △ · Shift+`0` → ∅ |
-| 9 | AltGr + எண் → ஆங்கிலக் குறி | AltGr+`1` → ! |
-| 10 | இடைவெளி, குறிகள், Ctrl/Alt — அப்படியே செல்லும் | `a` `space` → க |
+| உயிர் (vowels) | 12 | அ ஆ இ ஈ உ ஊ எ ஏ ஐ ஒ ஓ ஔ |
+| மெய் (consonants) | 18 | க ங ச ஞ ட ண த ந ப ம ய ர ல வ ழ ள ற ன |
+| ஆய்தம் (aytham) | 1 | ஃ |
 
 ---
 
-## 6 · நிறுவல்
+## 2 · Place of articulation is the organising principle
+
+Tamil consonants are described by **where** the sound is made. There are six places, and every place has a stop and a matching nasal.
+
+| # | Place | Stop (வல்) | Nasal (மெல்) | Key |
+| --- | --- | --- | --- | --- |
+| 1 | வெல்லோல்புழை · velar | க | ங | `a` · `r` |
+| 2 | அண்ணம் · palatal | ச | ஞ | `s` · `t` |
+| 3 | நுனிநா · retroflex | ட | ண | `d` · `y` |
+| 4 | பல்லினம் · dental | த | ந | `f` · `u` |
+| 5 | இதழ் · labial | ப | ம | `g` · `i` |
+| 6 | நுனிநா-மேல் · alveolar | ற | ன | `h` · `o` |
+
+**The two six-letter rows read in the same place order, left to right.**
+
+| Row | Keys | Order |
+| --- | --- | --- |
+| வல்லினம் | `a s d f g h` | velar → palatal → retroflex → dental → labial → alveolar |
+| மெல்லினம் | `r t y u i o` | the same sequence, one place above |
+
+So the *n*th key of each row is the same place of articulation — க sits with ங, ச with ஞ, ட with ண, த with ந, ப with ம, ற with ன. That is the Tolkāppiyam inam pairing, and it holds physically on the keyboard.
+
+---
+
+## 3 · The three natural classes
+
+| Class | Phonetic character | Letters | Keys |
+| --- | --- | --- | --- |
+| வல்லினம் | stops and the trill — complete closure, then release | க ச ட த ப ற | `a s d f g h` |
+| மெல்லினம் | nasals — closure with air through the nose | ங ஞ ண ந ம ன | `r t y u i o` |
+| இடையினம் | approximants, taps and laterals — partial closure | ய ர ல வ ழ ள | `j k l` + `q w e` |
+
+இடையினம் is the class that sits *between* the other two — neither full stop nor full nasal — so on the keyboard it shares a row with each: three keys with வல், three with மெல்.
+
+| Half of இடை | Letters | Sits with |
+| --- | --- | --- |
+| `j k l` | ய ர ல | வல்லினம், home row |
+| `q w e` | வ ழ ள | மெல்லினம், top row |
+
+---
+
+## 4 · Vowel length is phonemic
+
+Length changes the word, so both lengths must be typeable with one key each.
+
+| Pair | Short | Long | Meaning changes |
+| --- | --- | --- | --- |
+| a | கல் stone | கால் leg | yes |
+| i | இல் no | ஈல் no | length alone distinguishes them |
+
+| Vowel | Key | Long form | How |
+| --- | --- | --- | --- |
+| அ | `z` | ஆ | `z` `z` or Caps+`z` |
+| இ | `x` | ஈ | `x` `x` or Caps+`x` |
+| உ | `c` | ஊ | `c` `c` or Caps+`c` |
+| எ | `v` | ஏ | `v` `v` or Caps+`v` |
+| ஒ | `b` | ஓ | `b` `b` or Caps+`b` |
+| ஐ | `n` | — | a diphthong already |
+| ஔ | `m` | — | a diphthong already |
+
+The doubling is not an invention: Tolkāppiyam, *Nūṉmarabu* 6 says the short vowel is written twice to lengthen it.
+
+---
+
+## 5 · Aytham has a restricted distribution
+
+| Property | Detail |
+| --- | --- |
+| Sound | voiceless velar fricative, [x]-like |
+| Position | only **after a short vowel** and **before a voiceless stop** |
+| Examples | எஃகு · அஃது |
+| Key | `p` |
+
+It never takes a vowel sign and never begins a word — which is why it sits alone at the end of the top row rather than inside the consonant block.
+
+---
+
+## 6 · உயிர்மெய் is an abugida
+
+A Tamil consonant letter carries the inherent vowel **a**. The vowel is the soul (உயிர்), the consonant the body (மெய்); the sign changes the body, not the letter.
+
+| Input | Output | What happened |
+| --- | --- | --- |
+| `a` | க | the consonant with its inherent a |
+| `a` `x` | கி | the sign for இ replaced the inherent vowel |
+| `a` `z` | க் | the virama removed the vowel |
+| 18 × 12 | 216 | every உயிர்மெய் the script can write |
+
+The engine holds the consonant for one keystroke so the sign attaches to it — that is the only way an abugida can be typed on a keyboard that sends one character per press.
+
+---
+
+## 7 · The key map
+
+```
+q w e r t y u i o p     வ ழ ள ங ஞ ண ந ம ன ஃ
+a s d f g h j k l       க ச ட த ப ற ய ர ல
+z x c v b n m           அ இ உ எ ஒ ஐ ஔ
+```
+
+| Row | What it holds |
+| --- | --- |
+| Bottom | உயிர் — the vowels, in alphabet order |
+| Home, left | வல்லினம் — six stops, in place order |
+| Home, right | இடையினம் — ய ர ல |
+| Top, left | இடையினம் — வ ழ ள |
+| Top, middle | மெல்லினம் — six nasals, in place order |
+| Top, last | ஆய்தம் — ஃ |
+
+---
+
+## 8 · Typing rules
+
+| # | Rule | Example |
+| --- | --- | --- |
+| 1 | a vowel after a consonant becomes its sign | `a` `x` → கி |
+| 2 | அ after a consonant gives the virama | `a` `z` → க் |
+| 3 | the same short vowel twice gives the long one | `z` `z` → ஆ · `a` `x` `x` → கீ |
+| 4 | Caps Lock gives the long vowel directly | `a` Caps+`x` → கீ |
+| 5 | Shift gives the grantha letters | Shift+`s` → ஸ · Shift+`a` → க்ஷ |
+| 6 | backspace frees the consonant for the next vowel | `a` `z` `⌫` `c` → கு |
+| 7 | a vowel compounds with the consonant before the cursor, however it got there | `a` `d` `⌫` `c` → கு |
+| 8 | Shift + number gives a symbol | Shift+`3` → ＞ · Shift+`5` → ∧ |
+| 9 | AltGr + number gives the ASCII symbol | AltGr+`1` → ! |
+| 10 | space, punctuation and Ctrl/Alt pass through | `a` `space` → க |
+
+---
+
+## 9 · Install
 
 ```bash
 cd /tmp && rm -rf eluthu-src && mkdir eluthu-src
@@ -122,17 +161,20 @@ cd eluthu-src && bash inst* --add-source
 rm -rf ~/.cache/ibus/bus/registry && ibus write-cache && ibus restart
 ```
 
-பிறகு: Settings → Keyboard → Input Sources → **Tamil (Eluthu)**
+Then **log out and back in**, and add **Tamil (Eluthu)** in Settings → Keyboard → Input Sources.
 
-| விசை | செயல் |
+| Shortcut | Action |
 | --- | --- |
-| Super + Space | மொழி மாற்றம் |
-| `ibus engine eluthu` | நேரடியாக இயக்க |
+| Super + Space | switch layout |
+| `ibus engine eluthu` | switch from a terminal |
 
 ---
 
-## 7 · சான்று
+## 10 · References
 
-- 216 மெய்யுயிர்யும் சோதிக்கப்படுகின்றன — `tests/test_tamil_core.py`
-- விசை நடத்தை — `tests/test_engine.py`
-- இலக்கண அடிப்படை — [ORTHOGRAPHY.md](ORTHOGRAPHY.md)
+| Work | Link |
+| --- | --- |
+| Tolkāppiyam, Eḻuttatikāram | https://en.wikisource.org/wiki/Translation:Tolkappiyam/Phoneme,_traditional_classifications |
+| Naṉṉūl, Eḻuttatikāram | https://www.tamilsurangam.in/literatures/grammars/nannool/index_2.html |
+| Tamil grammar overview | https://en.wikipedia.org/wiki/Tamil_grammar |
+| Orthography notes in this repo | [ORTHOGRAPHY.md](ORTHOGRAPHY.md) |
