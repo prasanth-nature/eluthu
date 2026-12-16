@@ -2,6 +2,9 @@
 
 **A Tamil keyboard laid out by Tamil phonology, not by the Latin alphabet.**
 
+![tamil keyboard layout](https://github.com/prasanth-nature/eluthu/blob/main/Tamil_Keyboard_Layout_Reference.png?raw=true)
+![Tamil_Keyboard_Layout_Color_Reference.png](https://github.com/prasanth-nature/eluthu/blob/main/Tamil_Keyboard_Layout_Color_Reference.png?raw=true)
+
 | | |
 | --- | --- |
 | Language | Tamil (ta) |
